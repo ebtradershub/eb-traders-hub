@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>EB TRADERS HUB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191919;
+  padding: 25px 20px;
+  border-bottom: 2px solid #c9a34c;
+}
+
+.logo {
+  color: #d6b45c;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+header p {
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+main {
+  padding: 20px;
+}
+
+h2 {
+  color: #d6b45c;
+}
+
+.card {
+  background: #202020;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+button {
+  background: #c9a34c;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 12px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #303030;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+}
+
+textarea {
+  min-height: 80px;
+}
+
+.result-image {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+small {
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EB TRADERS HUB</div>
+  <p>TRADE • CONNECT • GROW</p>
+</header>
+
+<main>
+
+<h2>Welcome, Trader!</h2>
+<p>Your private trading community starts here.</p>
+
+<div class="card">
+  <h3>Trading Community</h3>
+  <p>Share your results. Learn. Grow.</p>
+</div>
+
+<div class="card">
+  <h3>Upload Trading Results</h3>
+
+  <form id="resultForm">
+    <label>Trading screenshot</label>
+    <input type="file" id="photo" accept="image/*" required>
+
+    <label>Explain your results</label>
+    <textarea id="description"
+      placeholder="Briefly explain your trading results..."
+      required></textarea>
+
+    <button type="submit">POST MY RESULTS</button>
+  </form>
+</div>
+
+<section>
+  <h2>Community Results</h2>
+  <div id="results">
+    <p>No results posted yet.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+document.getElementById("resultForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const photo = document.getElementById("photo").files[0];
+  const description =
+    document.getElementById("description").value;
+
+  if (!photo || !photo.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if (!description.trim()) {
+    alert("Please explain your results.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const image = document.createElement("img");
+    image.src = reader.result;
+    image.className = "result-image";
+
+    const text = document.createElement("p");
+    text.textContent = description;
+
+    const date = document.createElement("small");
+    date.textContent = new Date().toLocaleString();
+
+    card.append(image, text, date);
+
+    document.getElementById("results").prepend(card);
+
+    document.getElementById("resultForm").reset();
+  };
+
+  reader.readAsDataURL(photo);
+});
+</script>
+
+</body>
+</html>
